@@ -130,6 +130,18 @@ const CATALOG = {
   'edamame (diepvries)':    { u: 'g', c: 'diepvries' },
   "gamba's (diepvries)":    { u: 'g', c: 'diepvries' },
 
+  /* — Sportuitbreiding — */
+  'kalkoenfilet':           { u: 'g', c: 'vlees' },
+  'tempeh':                 { u: 'g', c: 'vlees' },
+  'gerookte makreel':       { u: 'g', c: 'vlees' },
+  'ricotta':                { u: 'g', c: 'zuivel' },
+  'hüttenkäse':             { u: 'g', c: 'zuivel' },
+  'volkoren noedels':       { u: 'g', c: 'droog' },
+  'linzenpasta':            { u: 'g', c: 'droog' },
+  'gedroogde abrikozen':    { u: 'g', c: 'droog' },
+  'sardines (blik)':        { u: 'blik', c: 'conserven' },
+  'kiwi':                   { u: 'st', c: 'groenten' },
+
   /* — Verse afdeling & overig — */
   'hummus':                 { u: 'g', c: 'overig' },
 
@@ -894,6 +906,403 @@ const RECIPES = [
     maal: ['snack'], tijd: 5, kcal: 150, tags: ['vega'],
     ing: [['magere kwark', 200], ['rood fruit (diepvries)', 100]],
     stappen: ['Laat het fruit kort ontdooien (30 sec magnetron).', 'Roer door de kwark.']
+  },
+
+  /* ================= SPORTUITBREIDING — ONTBIJT ================= */
+  {
+    id: 'o-sport-havermout', naam: 'Sporthavermout met banaan & pindakaas', em: '💪',
+    maal: ['ontbijt'], tijd: 10, kcal: 650, tags: ['vega', 'sport'],
+    ing: [['havermout', 100], ['melk', 500], ['banaan', 2], ['pindakaas 100%', 40], ['kaneel', 1], ['walnoten', 20]],
+    stappen: [
+      'Kook de havermout 5 min in de melk, af en toe roeren.',
+      'Roer de pindakaas erdoor tot hij smelt.',
+      'Top met plakjes banaan, walnoten en kaneel.'
+    ],
+    tip: 'Voor zware trainingsdagen — koolhydraten én eiwit in één kom.'
+  },
+  {
+    id: 'o-powerbowl-kwark', naam: 'Powerbowl kwark met geroosterde haver', em: '🏋️',
+    maal: ['ontbijt'], tijd: 10, kcal: 600, tags: ['vega', 'sport'],
+    ing: [['magere kwark', 400], ['havermout', 60], ['gemengde ongezouten noten', 40], ['banaan', 1], ['blauwe bessen', 100], ['kaneel', 0.5]],
+    stappen: [
+      'Rooster de havermout 3–4 min goudbruin in een droge koekenpan.',
+      'Verdeel de kwark over 2 kommen.',
+      'Top met haver, noten, banaan, bessen en kaneel.'
+    ]
+  },
+  {
+    id: 'o-boerenomelet', naam: 'Boerenomelet met aardappel', em: '🍳',
+    maal: ['ontbijt'], tijd: 25, kcal: 550, tags: ['vega', 'sport'],
+    ing: [['eieren', 5], ['aardappelen', 250], ['ui', 0.5], ['paprika', 0.5], ['parmezaan', 30], ['olijfolie', 1.5], ['peper & zout', 1]],
+    stappen: [
+      'Bak aardappelblokjes 10 min in de olie tot ze gaar zijn.',
+      'Voeg ui en paprika toe en bak 4 min mee.',
+      'Giet de losgeklopte eieren erover en laat op laag vuur stollen.',
+      'Bestrooi met parmezaan.'
+    ]
+  },
+  {
+    id: 'o-wentelteefjes', naam: 'Clean wentelteefjes met banaan', em: '🍞',
+    maal: ['ontbijt'], tijd: 15, kcal: 520, tags: ['vega', 'sport'],
+    ing: [['volkorenbrood', 4], ['eieren', 3], ['melk', 100], ['kaneel', 1], ['banaan', 1], ['boter', 10]],
+    stappen: [
+      'Klop eieren, melk en kaneel los in een diep bord.',
+      'Wentel de sneden brood erdoor tot ze doorweekt zijn.',
+      'Bak ze goudbruin in de boter, ± 2 min per kant.',
+      'Serveer met plakjes banaan.'
+    ]
+  },
+  {
+    id: 'o-yoghurt-muesli', naam: 'Yoghurt met zelfgemaakte muesli', em: '🥣',
+    maal: ['ontbijt'], tijd: 10, kcal: 500, tags: ['vega', 'sport'],
+    ing: [['volle Griekse yoghurt', 300], ['havermout', 50], ['rozijnen', 30], ['amandelen', 25], ['appel', 1], ['kaneel', 0.5]],
+    stappen: [
+      'Rooster havermout en grof gehakte amandelen kort in een droge pan.',
+      'Meng met rozijnen en kaneel — klaar is je muesli zonder suiker.',
+      'Serveer op de yoghurt met geraspte appel.'
+    ]
+  },
+  {
+    id: 'o-toast-huttenkase', naam: 'Toast met hüttenkäse & tomaat', em: '🍅',
+    maal: ['ontbijt'], tijd: 8, kcal: 380, tags: ['vega'],
+    ing: [['volkorenbrood', 4], ['hüttenkäse', 200], ['tomaten', 1], ['bosui', 1], ['peper & zout', 1]],
+    stappen: [
+      'Rooster het brood.',
+      'Besmeer met hüttenkäse.',
+      'Beleg met plakjes tomaat en bosui; flink wat peper erover.'
+    ]
+  },
+  {
+    id: 'o-herstelsmoothie', naam: 'Herstelsmoothie banaan-kwark', em: '🥤',
+    maal: ['ontbijt'], tijd: 5, kcal: 550, tags: ['vega', 'sport'],
+    ing: [['banaan', 2], ['magere kwark', 250], ['melk', 200], ['havermout', 40], ['pindakaas 100%', 20], ['kaneel', 0.25]],
+    stappen: [
+      'Mix alles glad in de blender.',
+      'Te dik? Scheutje melk erbij.'
+    ],
+    tip: 'Na een lange rit of training: koolhydraten + eiwit in één glas.'
+  },
+  {
+    id: 'o-roerei-zalm', naam: 'Roerei met gerookte zalm', em: '🐟',
+    maal: ['ontbijt'], tijd: 12, kcal: 480, tags: ['vis', 'sport'],
+    ing: [['eieren', 4], ['gerookte zalm', 75], ['volkorenbrood', 4], ['bosui', 1], ['boter', 10], ['peper & zout', 1]],
+    stappen: [
+      'Roerbak de eieren zachtjes in de boter tot ze net gestold zijn.',
+      'Schep op geroosterd brood.',
+      'Beleg met reepjes gerookte zalm en bosui.'
+    ]
+  },
+
+  /* ================= SPORTUITBREIDING — LUNCH ================= */
+  {
+    id: 'l-sportbowl-kip', naam: 'Meal-prep bowl kip, rijst & broccoli', em: '🍱',
+    maal: ['lunch'], tijd: 30, kcal: 600, tags: ['kip', 'sport'],
+    ing: [['kipfilet', 250], ['zilvervliesrijst', 140], ['broccoli', 1], ['sojasaus (natriumarm)', 1], ['paprikapoeder', 1], ['olijfolie', 1]],
+    stappen: [
+      'Kook de rijst; stoom of kook de broccoliroosjes beetgaar.',
+      'Kruid de kip met paprikapoeder en bak gaar in de olie.',
+      'Verdeel over 2 bakjes en besprenkel met sojasaus.'
+    ],
+    tip: 'De klassieker onder sporters — maak meteen porties voor 2 dagen.'
+  },
+  {
+    id: 'l-toast-makreel', naam: 'Toast met gerookte makreel', em: '🐟',
+    maal: ['lunch'], tijd: 8, kcal: 520, tags: ['vis', 'sport'],
+    ing: [['gerookte makreel', 150], ['volkorenbrood', 4], ['citroen', 0.25, 'sap'], ['rucola', 30], ['volle Griekse yoghurt', 50], ['peper & zout', 1]],
+    stappen: [
+      'Rooster het brood en besmeer dun met yoghurt.',
+      'Verdeel de uit elkaar getrokken makreel erover.',
+      'Werk af met rucola, citroensap en peper.'
+    ]
+  },
+  {
+    id: 'l-tempeh-wrap', naam: 'Wrap met krokante tempeh', em: '🌯',
+    maal: ['lunch'], tijd: 15, kcal: 520, tags: ['vega', 'sport'],
+    ing: [['tempeh', 150], ['volkoren wraps', 2], ['hummus', 50], ['wortelen', 1], ['komkommer', 0.5], ['sojasaus (natriumarm)', 1], ['olijfolie', 1]],
+    stappen: [
+      'Bak plakjes tempeh krokant in de olie; blus met de sojasaus.',
+      'Besmeer de wraps met hummus.',
+      'Vul met tempeh en reepjes wortel en komkommer; rol op.'
+    ]
+  },
+  {
+    id: 'l-pastasalade-kip', naam: 'Pastasalade met kip & basilicum', em: '🍝',
+    maal: ['lunch'], tijd: 20, kcal: 620, tags: ['kip', 'sport'],
+    ing: [['volkoren pasta', 140], ['kipfilet', 200], ['kerstomaatjes', 150], ['verse basilicum', 0.5], ['pompoenpitten', 20], ['parmezaan', 20], ['olijfolie', 1.5]],
+    stappen: [
+      'Kook de pasta, spoel koud.',
+      'Bak de kipreepjes gaar.',
+      'Meng alles met halve tomaatjes, gescheurde basilicum en olijfolie.',
+      'Top met pompoenpitten en parmezaan.'
+    ]
+  },
+  {
+    id: 'l-dubbele-eiwrap', naam: 'Dubbele eiwrap met avocado', em: '🥑',
+    maal: ['lunch'], tijd: 15, kcal: 600, tags: ['vega', 'sport'],
+    ing: [['volkoren wraps', 2], ['eieren', 4], ['avocado', 1], ['verse spinazie', 50], ['hüttenkäse', 100], ['chilivlokken', 0.25]],
+    stappen: [
+      'Roerbak de eieren.',
+      'Besmeer de wraps met geprakte avocado.',
+      'Beleg met spinazie, roerei en hüttenkäse; chilivlokken erover en oprollen.'
+    ]
+  },
+  {
+    id: 'l-linzenpasta-salade', naam: 'Linzenpasta-salade met feta', em: '🫘',
+    maal: ['lunch'], tijd: 20, kcal: 560, tags: ['vega', 'sport'],
+    ing: [['linzenpasta', 140], ['feta', 80], ['komkommer', 0.5], ['kerstomaatjes', 150], ['olijven', 40], ['gedroogde oregano', 1], ['olijfolie', 1.5]],
+    stappen: [
+      'Kook de linzenpasta volgens de verpakking en spoel koud.',
+      'Meng met komkommer, halve tomaatjes en olijven.',
+      'Verkruimel de feta erover; oregano en olijfolie als dressing.'
+    ],
+    tip: 'Linzenpasta = 1 ingrediënt en dubbel zoveel eiwit als gewone pasta.'
+  },
+  {
+    id: 'l-quinoa-gerookte-zalm', naam: 'Quinoa met gerookte zalm & avocado', em: '🥗',
+    maal: ['lunch'], tijd: 20, kcal: 560, tags: ['vis', 'sport'],
+    ing: [['quinoa', 120], ['gerookte zalm', 100], ['avocado', 1], ['komkommer', 0.5], ['citroen', 0.5, 'sap'], ['bosui', 1]],
+    stappen: [
+      'Kook de quinoa en laat afkoelen.',
+      'Meng met komkommerblokjes, bosui en citroensap.',
+      'Schik avocado en gerookte zalm erop.'
+    ]
+  },
+  {
+    id: 'l-kippensoep-noedels', naam: 'Stevige kippensoep met noedels', em: '🍜',
+    maal: ['lunch'], tijd: 30, kcal: 420, tags: ['kip'],
+    ing: [['kipfilet', 200], ['volkoren noedels', 80], ['wortelen', 1], ['prei', 1], ['gember', 2], ['groentebouillonblokjes', 2], ['bosui', 1]],
+    stappen: [
+      'Breng 900 ml water met de bouillonblokjes en geraspte gember aan de kook.',
+      'Laat de kip er in 12 min zachtjes in gaar worden; haal eruit en trek in stukjes.',
+      'Kook wortel, prei en noedels 6 min in de bouillon.',
+      'Kip terug erbij; serveer met bosui.'
+    ]
+  },
+  {
+    id: 'l-zoete-aardappelstamp', naam: 'Zoete-aardappelstamp met hüttenkäse', em: '🍠',
+    maal: ['lunch'], tijd: 25, kcal: 480, tags: ['vega', 'sport'],
+    ing: [['zoete aardappel', 500], ['hüttenkäse', 200], ['bosui', 2], ['pompoenpitten', 15], ['olijfolie', 1], ['nootmuskaat', 1]],
+    stappen: [
+      'Kook de zoete aardappel in 15 min gaar en stamp grof met de olie.',
+      'Kruid met nootmuskaat en peper.',
+      'Serveer met hüttenkäse, bosui en pompoenpitten erop.'
+    ]
+  },
+  {
+    id: 'l-pastasalade-tonijn', naam: 'Koude pastasalade met tonijn', em: '🐟',
+    maal: ['lunch'], tijd: 20, kcal: 580, tags: ['vis', 'sport'],
+    ing: [['volkoren pasta', 140], ['tonijn op water', 2], ['maïs', 1], ['rode ui', 0.5], ['volle Griekse yoghurt', 75], ['citroen', 0.25, 'sap'], ['verse peterselie', 0.25]],
+    stappen: [
+      'Kook de pasta, spoel koud.',
+      'Roer een dressing van yoghurt, citroensap en peper.',
+      'Meng met uitgelekte tonijn, maïs, rode ui en peterselie.'
+    ]
+  },
+
+  /* ================= SPORTUITBREIDING — DINER ================= */
+  {
+    id: 'd-biefstuk-krieltjes', naam: 'XL biefstuk met krieltjes uit de oven', em: '🥩',
+    maal: ['diner'], tijd: 40, kcal: 650, tags: ['rund', 'sport'],
+    ing: [['biefstuk', 350], ['aardappelen', 600], ['gedroogde tijm', 1], ['veldsla', 75], ['mosterd', 1], ['boter', 10], ['olijfolie', 1.5]],
+    stappen: [
+      'Oven op 210 °C. Halveer de aardappelen, meng met olie en tijm; rooster 30 min.',
+      'Bak de biefstuk in de boter naar wens; laat rusten onder folie.',
+      'Roer de mosterd door het braadvocht als jus.',
+      'Serveer met veldsla.'
+    ]
+  },
+  {
+    id: 'd-pasta-kip-ricotta', naam: 'Volkorenpasta met kip, spinazie & ricotta', em: '🍝',
+    maal: ['diner'], tijd: 25, kcal: 700, tags: ['kip', 'sport'],
+    ing: [['volkoren pasta', 180], ['kipfilet', 300], ['ricotta', 150], ['verse spinazie', 150], ['look', 2], ['citroen', 0.5], ['olijfolie', 1]],
+    stappen: [
+      'Kook de pasta; bewaar een kop kookvocht.',
+      'Bak de kipreepjes met look in de olie.',
+      'Laat de spinazie meeslinken; roer ricotta en een scheut kookvocht erdoor tot een romige saus.',
+      'Meng met de pasta en rasp er citroenschil over.'
+    ]
+  },
+  {
+    id: 'd-zalm-noedelbowl', naam: 'Zalm-noedelbowl met paksoi', em: '🍜',
+    maal: ['diner'], tijd: 25, kcal: 700, tags: ['vis', 'sport'],
+    ing: [['zalmfilet', 300], ['volkoren noedels', 160], ['paksoi', 1], ['edamame (diepvries)', 100], ['gember', 2], ['look', 2], ['sojasaus (natriumarm)', 2], ['olijfolie', 1]],
+    stappen: [
+      'Kook de noedels; kook de edamame de laatste 3 min mee.',
+      'Bak de zalm 3 min per kant en verdeel in stukken.',
+      'Wok look, gember en paksoi 3 min; voeg noedels, edamame en sojasaus toe.',
+      'Serveer met de zalm erop.'
+    ]
+  },
+  {
+    id: 'd-xl-burritobowl', naam: 'XL burritobowl met gehakt', em: '🌯',
+    maal: ['diner'], tijd: 30, kcal: 750, tags: ['rund', 'sport'],
+    ing: [['rundergehakt', 350], ['zilvervliesrijst', 160], ['zwarte bonen', 1], ['maïs', 1], ['avocado', 1], ['komijnpoeder', 2], ['paprikapoeder', 1], ['volle Griekse yoghurt', 75], ['limoen', 0.5], ['olijfolie', 1]],
+    stappen: [
+      'Kook de rijst. Rul het gehakt met komijn en paprikapoeder.',
+      'Warm de gespoelde bonen en maïs mee.',
+      'Bouw bowls met rijst, gehaktmengsel, avocado en een lepel yoghurt.',
+      'Limoen erover uitknijpen.'
+    ]
+  },
+  {
+    id: 'd-kalkoen-paprika', naam: 'Kalkoenreepjes in paprika-yoghurtsaus', em: '🍗',
+    maal: ['diner'], tijd: 30, kcal: 620, tags: ['kip', 'sport'],
+    ing: [['kalkoenfilet', 300], ['paprika', 2], ['ui', 1], ['paprikapoeder', 2], ['volle Griekse yoghurt', 100], ['zilvervliesrijst', 160], ['olijfolie', 1]],
+    stappen: [
+      'Kook de rijst. Bak de kalkoenreepjes bruin in de olie.',
+      'Voeg ui- en paprikareepjes toe en bak 6 min mee met het paprikapoeder.',
+      'Vuur laag; roer de yoghurt erdoor tot een romige saus (niet meer laten koken).',
+      'Serveer op de rijst.'
+    ]
+  },
+  {
+    id: 'd-varkenshaas-zoete-puree', naam: 'Varkenshaas met zoete-aardappelpuree', em: '🍖',
+    maal: ['diner'], tijd: 35, kcal: 640, tags: ['varken', 'sport'],
+    ing: [['varkenshaas', 350], ['zoete aardappel', 600], ['broccoli', 1], ['melk', 50], ['boter', 10], ['gedroogde tijm', 1], ['olijfolie', 1]],
+    stappen: [
+      'Kook de zoete aardappel gaar en pureer met melk en boter.',
+      'Kook de broccoli beetgaar.',
+      'Bak de varkenshaas rondom bruin met tijm; laat 10 min zachtjes garen en snijd in plakken.'
+    ]
+  },
+  {
+    id: 'd-linzenpasta-bolognese', naam: 'Linzenpasta bolognese', em: '🍝',
+    maal: ['diner'], tijd: 30, kcal: 680, tags: ['rund', 'sport'],
+    ing: [['linzenpasta', 160], ['rundergehakt', 250], ['tomatenblokjes', 1], ['tomatenpuree', 1], ['ui', 1], ['look', 2], ['wortelen', 1], ['italiaanse kruiden', 1], ['parmezaan', 20], ['olijfolie', 1]],
+    stappen: [
+      'Fruit ui, look en fijngesneden wortel; rul het gehakt mee.',
+      'Voeg puree, tomatenblokjes en kruiden toe; laat 15 min pruttelen.',
+      'Kook intussen de linzenpasta.',
+      'Serveer met parmezaan.'
+    ]
+  },
+  {
+    id: 'd-tempeh-curry', naam: 'Tempehcurry met spinazie', em: '🍛',
+    maal: ['diner'], tijd: 30, kcal: 620, tags: ['vega', 'sport'],
+    ing: [['tempeh', 250], ['kokosmelk', 0.5], ['tomatenblokjes', 1], ['ui', 1], ['look', 2], ['currypoeder', 2], ['verse spinazie', 100], ['zilvervliesrijst', 160], ['olijfolie', 1]],
+    stappen: [
+      'Bak blokjes tempeh goudbruin in de olie en zet apart.',
+      'Fruit ui en look; roer de curry kort mee.',
+      'Voeg tomatenblokjes en kokosmelk toe; pruttel 10 min en roer tempeh en spinazie erdoor.',
+      'Serveer op de rijst.'
+    ]
+  },
+  {
+    id: 'd-visstoofpotje', naam: 'Visstoofpotje met prei & aardappel', em: '🐟',
+    maal: ['diner'], tijd: 35, kcal: 550, tags: ['vis'],
+    ing: [['kabeljauwfilet', 350], ['aardappelen', 500], ['prei', 1], ['tomatenblokjes', 1], ['look', 2], ['laurierblaadjes', 1], ['verse peterselie', 0.25], ['olijfolie', 1.5]],
+    stappen: [
+      'Fruit look en preiringen in de olie.',
+      'Voeg aardappelblokjes, tomatenblokjes, laurier en 200 ml water toe; kook 15 min.',
+      'Leg de vis er in stukken op en laat 8 min zachtjes meegaren.',
+      'Bestrooi met peterselie.'
+    ]
+  },
+  {
+    id: 'd-kip-xl-couscous', naam: 'XL gegrilde kip met couscous & geroosterde groenten', em: '🍢',
+    maal: ['diner'], tijd: 35, kcal: 680, tags: ['kip', 'sport'],
+    ing: [['kipfilet', 400], ['volkoren couscous', 140], ['courgette', 1], ['paprika', 1], ['rode ui', 1], ['citroen', 0.5], ['gedroogde oregano', 1], ['olijfolie', 2]],
+    stappen: [
+      'Oven op 220 °C. Rooster courgette, paprika en ui in partjes 20 min met 1 el olie.',
+      'Gril de kip met oregano, peper en zout.',
+      'Wel de couscous en roer de groenten erdoor.',
+      'Serveer met citroen.'
+    ]
+  },
+  {
+    id: 'd-ovenschotel-kip-broccoli', naam: 'Ovenschotel kip, broccoli & ricotta', em: '🥘',
+    maal: ['diner'], tijd: 45, kcal: 650, tags: ['kip', 'sport'],
+    ing: [['kipfilet', 300], ['broccoli', 1], ['aardappelen', 500], ['ricotta', 100], ['parmezaan', 30], ['look', 2], ['nootmuskaat', 1], ['olijfolie', 1]],
+    stappen: [
+      'Oven op 200 °C. Kook aardappelschijfjes 8 min voor; blancheer de broccoli.',
+      'Bak de kipblokjes kort aan met look.',
+      'Meng alles in een ovenschaal met de ricotta en nootmuskaat.',
+      'Bestrooi met parmezaan en bak 20 min.'
+    ]
+  },
+  {
+    id: 'd-pasta-sardines', naam: 'Pasta met sardines, citroen & peterselie', em: '🐟',
+    maal: ['diner'], tijd: 20, kcal: 580, tags: ['vis', 'sport'],
+    ing: [['volkoren pasta', 160], ['sardines (blik)', 2], ['look', 2], ['chilivlokken', 0.5], ['citroen', 0.5], ['verse peterselie', 0.5], ['olijfolie', 1]],
+    stappen: [
+      'Kook de pasta; bewaar wat kookvocht.',
+      'Verwarm look en chilivlokken in de olie; voeg de sardines met hun olie toe en prak grof.',
+      'Meng met de pasta en een scheut kookvocht.',
+      'Werk af met citroensap en veel peterselie.'
+    ],
+    tip: 'Goedkoop, snel en boordevol omega-3.'
+  },
+  {
+    id: 'd-shakshuka-xl', naam: 'Shakshuka XL met feta', em: '🍳',
+    maal: ['diner'], tijd: 35, kcal: 560, tags: ['vega', 'sport'],
+    ing: [['eieren', 6], ['tomatenblokjes', 2], ['feta', 100], ['paprika', 1], ['ui', 1], ['look', 2], ['komijnpoeder', 1], ['paprikapoeder', 1], ['volkorenbrood', 4], ['olijfolie', 1.5]],
+    stappen: [
+      'Fruit ui, look en paprika; voeg de kruiden en tomatenblokjes toe en laat 12 min inkoken.',
+      'Maak 6 kuiltjes en breek er de eieren in; dek af en pocheer 7 min.',
+      'Verkruimel de feta erover.',
+      'Serveer met geroosterd brood om te dippen.'
+    ]
+  },
+  {
+    id: 'd-tofu-noedelwok', naam: 'Tofu-noedelwok XL', em: '🥢',
+    maal: ['diner'], tijd: 25, kcal: 650, tags: ['vega', 'sport'],
+    ing: [['tofu natuur', 300], ['volkoren noedels', 160], ['groene boontjes', 200], ['cashewnoten', 40], ['look', 2], ['gember', 2], ['sojasaus (natriumarm)', 2], ['olijfolie', 1.5]],
+    stappen: [
+      'Kook de noedels. Bak blokjes tofu krokant en zet apart.',
+      'Wok look, gember en boontjes 5 min.',
+      'Voeg noedels, tofu en sojasaus toe en wok alles heet.',
+      'Top met cashewnoten.'
+    ]
+  },
+
+  /* ================= SPORTUITBREIDING — SNACKS ================= */
+  {
+    id: 's-kwark-banaan-pb', naam: 'Kwark met banaan & pindakaas', em: '💪',
+    maal: ['snack'], tijd: 5, kcal: 300, tags: ['vega', 'sport'],
+    ing: [['magere kwark', 250], ['banaan', 1], ['pindakaas 100%', 20]],
+    stappen: ['Roer de pindakaas los door de kwark.', 'Top met plakjes banaan.']
+  },
+  {
+    id: 's-rijstwafels-tonijn', naam: 'Rijstwafels met tonijnsalade', em: '🐟',
+    maal: ['snack'], tijd: 8, kcal: 250, tags: ['vis', 'sport'],
+    ing: [['volkoren rijstwafels', 4], ['tonijn op water', 1], ['volle Griekse yoghurt', 30], ['bosui', 1]],
+    stappen: ['Meng de uitgelekte tonijn met yoghurt en bosui.', 'Verdeel over de rijstwafels.']
+  },
+  {
+    id: 's-dadels-walnoot', naam: 'Gevulde dadels met walnoot', em: '🌰',
+    maal: ['snack'], tijd: 5, kcal: 280, tags: ['vega', 'sport'],
+    ing: [['dadels (ontpit)', 6], ['walnoten', 30]],
+    stappen: ['Druk in elke dadel een halve walnoot.', 'Natuurlijke energierepen — ideaal vlak voor het sporten.']
+  },
+  {
+    id: 's-mini-pannenkoekjes', naam: 'Mini eiwitpannenkoekjes', em: '🥞',
+    maal: ['snack'], tijd: 15, kcal: 300, tags: ['vega', 'sport'],
+    ing: [['banaan', 1], ['eieren', 2], ['havermout', 40], ['kaneel', 0.25], ['boter', 5]],
+    stappen: ['Mix banaan, eieren en havermout tot beslag.', 'Bak kleine pannenkoekjes in wat boter.', 'Ook koud lekker als tussendoortje onderweg.']
+  },
+  {
+    id: 's-huttenkase-kiwi', naam: 'Hüttenkäse met kiwi', em: '🥝',
+    maal: ['snack'], tijd: 3, kcal: 220, tags: ['vega', 'sport'],
+    ing: [['hüttenkäse', 200], ['kiwi', 2]],
+    stappen: ['Schep de hüttenkäse in 2 schaaltjes.', 'Top met plakjes kiwi.']
+  },
+  {
+    id: 's-herstel-cacaoshake', naam: 'Herstel-cacaoshake', em: '🍫',
+    maal: ['snack'], tijd: 5, kcal: 300, tags: ['vega', 'sport'],
+    ing: [['melk', 400], ['pure cacaopoeder', 1], ['banaan', 1], ['dadels (ontpit)', 2]],
+    stappen: ['Mix alles glad in de blender.', 'Clean chocolademelk — perfect na het sporten.']
+  },
+  {
+    id: 's-abrikozen-amandelen', naam: 'Abrikozen & amandelen', em: '🧡',
+    maal: ['snack'], tijd: 1, kcal: 300, tags: ['vega', 'sport'],
+    ing: [['gedroogde abrikozen', 60], ['amandelen', 30]],
+    stappen: ['Portioneer per persoon 30 g abrikozen en 15 g amandelen.', 'Snelle koolhydraten + gezond vet voor onderweg of op de fiets.']
+  },
+  {
+    id: 's-boterham-pb-banaan', naam: 'Boterham pindakaas-banaan', em: '🍌',
+    maal: ['snack'], tijd: 5, kcal: 380, tags: ['vega', 'sport'],
+    ing: [['volkorenbrood', 2], ['pindakaas 100%', 30], ['banaan', 1]],
+    stappen: ['Besmeer het brood met pindakaas.', 'Beleg met plakjes banaan — de klassieke wielrenboterham.']
   }
 ];
 
@@ -936,6 +1345,10 @@ const GIDS = {
     { n: 'Volkoren rijstwafels', why: 'Eén ingrediënt. Prima drager voor avocado of pindakaas.' },
     { n: 'Groentebouillonblokjes', why: 'De "zwakste" op deze lijst: kies een versie zonder suiker en smaakversterker (bio-rayon), of trek in het weekend zelf bouillon.' },
     { n: 'Dadels & rozijnen', why: '100 % fruit — jullie snoep en zoetmaker voor energieballetjes. Wel geconcentreerde suiker, dus doseren.' },
+    { n: 'Hüttenkäse & ricotta', why: 'Verse kaas met een kort etiket (melk, zuursel, zout). Eiwitrijk — favoriet van sporters.' },
+    { n: 'Tempeh', why: 'Gefermenteerde sojabonen, één ingrediënt plus fermenten. Stevige vega-eiwitbron.' },
+    { n: 'Linzenpasta & volkoren noedels', why: 'Check het etiket: 100 % rode linzen of 100 % volkoren graan. Linzenpasta heeft dubbel zoveel eiwit als gewone pasta.' },
+    { n: 'Sardines & makreel in blik', why: 'Vis, olie en zout — kort etiket en boordevol omega-3. Prima naast tonijn.' },
     { n: 'Pure cacao & honing (mini-uitzondering)', why: '100 % cacaopoeder mag altijd. Honing is en blijft suiker: max 1 tl, alleen als het echt moet.' }
   ],
   niet: [
@@ -956,7 +1369,8 @@ const GIDS = {
     'Alle recepten zijn berekend voor 2 personen — de boodschappenlijst schaalt automatisch mee met je instellingen.',
     'In Instellingen zet je de portiegrootte op klein, normaal of groot (bv. groot bij veel sport). Dat rekent door in de recepten én de lijst.',
     'Nog honger na het eten? Vul aan met extra groenten of een eiwitsnack (eitjes, kwark, edamame) — niet met extra brood of rijst.',
-    'Kook één keer per week bewust dubbel en plan de dag erna "Restjes van gisteren" als lunch.'
+    'Kook één keer per week bewust dubbel en plan de dag erna "Restjes van gisteren" als lunch.',
+    "Veel training? Zet de portie op 'sport' (+50 %) en filter recepten op 💪 Sport: eiwit- en koolhydraatrijke keuzes met meer kcal."
   ],
   collectgo: [
     'De lijst is gegroepeerd per afdeling, zoals in de Collect & Go-app.',

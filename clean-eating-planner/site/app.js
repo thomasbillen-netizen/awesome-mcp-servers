@@ -13,7 +13,7 @@
   const SLOTS = [['ontbijt', 'Ontbijt'], ['lunch', 'Lunch'], ['diner', 'Diner'], ['snack', 'Snack']];
   const TABS = ['week', 'recepten', 'lijst', 'gids'];
   const TYPE_LABEL = { vega: 'Veggie', vis: 'Vis', kip: 'Kip', rund: 'Rund', varken: 'Varken', rest: 'Restjes' };
-  const PORTIE_FACTOR = { klein: 0.8, normaal: 1, groot: 1.25 };
+  const PORTIE_FACTOR = { klein: 0.8, normaal: 1, groot: 1.25, sport: 1.5 };
   const STORE_KEY = 'cleanmaand.v1';
 
   const byId = {};
@@ -81,8 +81,8 @@
   let state = loadState();
   let currentTab = 'week';
   let sheetFromApp = false;
-  const filters = { q: '', maal: 'alle', type: 'alle', snel: false, fav: false };
-  const pickerF = { q: '', type: 'alle', snel: false };
+  const filters = { q: '', maal: 'alle', type: 'alle', snel: false, fav: false, sport: false };
+  const pickerF = { q: '', type: 'alle', snel: false, sport: false };
   const printOpts = { menu: true, lijst: true, recepten: false };
   let detailPers = null;
   let detailSlot = null;
@@ -314,8 +314,10 @@
     add(overlap <= 2, `Herhaling vorige weken: ${overlap}×`, 'De app onthoudt 2 weken — zo blijft het gevarieerd.');
 
     if (kcalDays >= 3) {
-      const avg = Math.round(kcalSum / kcalDays * PORTIE_FACTOR[state.settings.portie] / 10) * 10;
-      add(avg >= 1400 && avg <= 2400, `± ${avg} kcal p.p. per dag`, 'Indicatie op basis van geplande maaltijden.');
+      const pf = PORTIE_FACTOR[state.settings.portie];
+      const avg = Math.round(kcalSum / kcalDays * pf / 10) * 10;
+      const lo = Math.round(1400 * pf / 10) * 10, hi = Math.round(2450 * pf / 10) * 10;
+      add(avg >= lo && avg <= hi, `± ${avg} kcal p.p. per dag`, `Richtband bij portie ${state.settings.portie}: ${lo}–${hi} kcal.`);
     }
     return { checks, filled, total };
   }
@@ -345,10 +347,16 @@
     });
     // Diners: uniek, doordeweeks liefst ≤ 40 min
     let dinerPool = shuffle(poolFor('diner').filter(r => !used.diner.has(r.id)));
+    const sportMode = state.settings.portie === 'sport';
+    const preferSport = pool => {
+      if (!sportMode) return pool;
+      const sporty = pool.filter(r => r.tags.includes('sport'));
+      return (sporty.length && Math.random() < 0.7) ? sporty : pool;
+    };
     DAGEN.forEach(([d], i) => {
       if (plan[d].diner) return;
       const quick = dinerPool.filter(r => r.tijd <= 40);
-      const src = (i < 5 && quick.length) ? quick : dinerPool;
+      const src = preferSport((i < 5 && quick.length) ? quick : dinerPool);
       const pick = src[0];
       if (pick) { plan[d].diner = pick.id; dinerPool = dinerPool.filter(r => r.id !== pick.id); }
     });
@@ -356,7 +364,7 @@
     let lunchPool = shuffle(poolFor('lunch').filter(r => !used.lunch.has(r.id)));
     DAGEN.forEach(([d]) => {
       if (plan[d].lunch) return;
-      const pick = lunchPool[0];
+      const pick = preferSport(lunchPool)[0];
       if (pick) { plan[d].lunch = pick.id; lunchPool = lunchPool.filter(r => r.id !== pick.id); }
     });
     // Ontbijt: max 2× hetzelfde (batchen mag)
@@ -571,6 +579,7 @@
     let pool = RECIPES.filter(r => r.maal.includes(slot));
     if (pickerF.type !== 'alle') pool = pool.filter(r => r.tags[0] === pickerF.type);
     if (pickerF.snel) pool = pool.filter(r => r.tijd <= 20);
+    if (pickerF.sport) pool = pool.filter(r => r.tags.includes('sport'));
     if (pickerF.q) {
       const q = pickerF.q.toLowerCase();
       pool = pool.filter(r => r.naam.toLowerCase().includes(q) || r.ing.some(([n]) => n.toLowerCase().includes(q)));
@@ -598,6 +607,7 @@
         ${types.filter(t => t === 'alle' || hasTypes.has(t)).map(t =>
           `<button class="chip ${pickerF.type === t ? 'active' : ''}" data-action="pick-type" data-day="${day}" data-slot="${slot}" data-v="${t}">${t === 'alle' ? 'Alles' : TYPE_LABEL[t]}</button>`).join('')}
         <button class="chip ${pickerF.snel ? 'active' : ''}" data-action="pick-snel" data-day="${day}" data-slot="${slot}">⚡ ≤ 20 min</button>
+        <button class="chip ${pickerF.sport ? 'active' : ''}" data-action="pick-sport" data-day="${day}" data-slot="${slot}">💪 Sport</button>
       </div>
       <div>
         ${pool.map(r => `
@@ -645,6 +655,7 @@
         <span class="meta-pill">⏱ ${r.tijd} min</span>
         ${r.kcal ? `<span class="meta-pill">🔥 ± ${Math.round(r.kcal * PORTIE_FACTOR[state.settings.portie])} kcal p.p.</span>` : ''}
         <span class="meta-pill">${TYPE_LABEL[r.tags[0]]}</span>
+        ${r.tags.includes('sport') ? '<span class="meta-pill">💪 Sport</span>' : ''}
         <button class="meta-pill" data-action="fav" data-id="${h(id)}">${isFav ? '⭐️ Favoriet' : '☆ Favoriet'}</button>
       </div>
       ${r.ing.length ? `
@@ -683,6 +694,7 @@
     if (filters.maal !== 'alle') pool = pool.filter(r => r.maal.includes(filters.maal));
     if (filters.type !== 'alle') pool = pool.filter(r => r.tags[0] === filters.type);
     if (filters.snel) pool = pool.filter(r => r.tijd <= 20);
+    if (filters.sport) pool = pool.filter(r => r.tags.includes('sport'));
     if (filters.fav) pool = pool.filter(r => state.fav.includes(r.id));
     if (filters.q) {
       const q = filters.q.toLowerCase();
@@ -700,6 +712,7 @@
             <span class="recipe-name">${h(r.naam)}</span>
             <span class="recipe-meta">
               <span>⏱ ${r.tijd} min</span>${r.kcal ? `<span>${r.kcal} kcal</span>` : ''}<span>${TYPE_LABEL[r.tags[0]]}</span>
+              ${r.tags.includes('sport') ? '<span>💪</span>' : ''}
               ${used.has(r.id) ? '<span class="badge gepland">gepland</span>' : ''}
               ${rec.has(r.id) ? '<span class="badge recent">recent</span>' : ''}
             </span>
@@ -724,6 +737,7 @@
       <div class="chips">${maalChips.map(([k, l]) => `<button class="chip ${filters.maal === k ? 'active' : ''}" data-action="chip-maal" data-v="${k}">${l}</button>`).join('')}</div>
       <div class="chips">${typeChips.map(([k, l]) => `<button class="chip ${filters.type === k ? 'active' : ''}" data-action="chip-type" data-v="${k}">${l}</button>`).join('')}
         <button class="chip ${filters.snel ? 'active' : ''}" data-action="chip-snel">⚡ ≤ 20 min</button>
+        <button class="chip ${filters.sport ? 'active' : ''}" data-action="chip-sport">💪 Sport</button>
         <button class="chip ${filters.fav ? 'active' : ''}" data-action="chip-fav">⭐️ Favorieten</button>
       </div>
       ${listHtml}`;
@@ -896,9 +910,9 @@
           </span>
         </div>
         <div class="set-row">
-          <span class="set-label">Portiegrootte<span class="set-sub">Klein −20% · Groot +25%</span></span>
+          <span class="set-label">Portiegrootte<span class="set-sub">Klein −20% · Groot +25% · Sport +50%</span></span>
           <span class="seg">
-            ${['klein', 'normaal', 'groot'].map(p => `<button class="${s.portie === p ? 'active' : ''}" data-action="set-portie" data-v="${p}">${p[0].toUpperCase() + p.slice(1)}</button>`).join('')}
+            ${['klein', 'normaal', 'groot', 'sport'].map(p => `<button class="${s.portie === p ? 'active' : ''}" data-action="set-portie" data-v="${p}">${p[0].toUpperCase() + p.slice(1)}</button>`).join('')}
           </span>
         </div>
         <div class="set-row">
@@ -1039,6 +1053,7 @@
     },
     'pick-type': el => { pickerF.type = pickerF.type === el.dataset.v ? 'alle' : el.dataset.v; showPicker(el.dataset.day, el.dataset.slot); },
     'pick-snel': el => { pickerF.snel = !pickerF.snel; showPicker(el.dataset.day, el.dataset.slot); },
+    'pick-sport': el => { pickerF.sport = !pickerF.sport; showPicker(el.dataset.day, el.dataset.slot); },
     'auto-fill': () => autoFill(false),
     'surprise-week': () => {
       const has = [...plannedIds()].length > 0;
@@ -1061,6 +1076,7 @@
     'chip-maal': el => { filters.maal = el.dataset.v; renderRecipes(); },
     'chip-type': el => { filters.type = filters.type === el.dataset.v ? 'alle' : el.dataset.v; renderRecipes(); },
     'chip-snel': () => { filters.snel = !filters.snel; renderRecipes(); },
+    'chip-sport': () => { filters.sport = !filters.sport; renderRecipes(); },
     'chip-fav': () => { filters.fav = !filters.fav; renderRecipes(); },
     'toggle-item': el => {
       const k = el.dataset.key;
