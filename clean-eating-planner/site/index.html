@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Onze Clean Maand</title>
+  <meta name="description" content="Weekplanner voor een maand clean eten: recepten, weekmenu en Collect & Go-boodschappenlijst voor 2 personen.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Clean Maand">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f1ea">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#141715">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="app-header" id="appHeader">
+    <div class="header-row">
+      <div>
+        <h1 class="app-title">🥗 Onze Clean Maand</h1>
+        <div class="week-label" id="weekLabel"></div>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" id="btnPrintTop" aria-label="Afdrukken" title="Afdrukken">🖨️</button>
+        <button class="icon-btn" id="btnSettings" aria-label="Instellingen" title="Instellingen">⚙️</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="view-week" class="view" hidden></section>
+    <section id="view-recepten" class="view" hidden></section>
+    <section id="view-lijst" class="view" hidden></section>
+    <section id="view-gids" class="view" hidden></section>
+  </main>
+
+  <nav class="tabbar" aria-label="Hoofdnavigatie">
+    <button class="tab" data-tab="week"><span class="tab-icon">📅</span><span>Week</span></button>
+    <button class="tab" data-tab="recepten"><span class="tab-icon">🍽️</span><span>Recepten</span></button>
+    <button class="tab" data-tab="lijst"><span class="tab-icon">🛒</span><span>Lijst</span></button>
+    <button class="tab" data-tab="gids"><span class="tab-icon">📖</span><span>Gids</span></button>
+  </nav>
+
+  <div class="sheet-backdrop" id="sheetBackdrop" hidden></div>
+  <div class="sheet" id="sheet" hidden role="dialog" aria-modal="true">
+    <div class="sheet-handle"></div>
+    <div class="sheet-content" id="sheetContent"></div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <div id="print-root" aria-hidden="true"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
