@@ -303,6 +303,35 @@ details.gids-sec[open] summary::after { transform: rotate(-90deg); }
 .switch.on { background: var(--accent); }
 .switch.on::after { left: 24px; }
 
+/* ---------- Macro's ---------- */
+.macro-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px; }
+.macro-box {
+  background: var(--card); border-radius: 12px; box-shadow: var(--shadow);
+  text-align: center; padding: 10px 4px;
+}
+.macro-box b { display: block; font-size: 16px; font-weight: 800; }
+.macro-box span { font-size: 10.5px; color: var(--muted); }
+.macro-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.macro-table th {
+  text-align: right; font-size: 10.5px; color: var(--muted);
+  text-transform: uppercase; letter-spacing: .04em; padding: 4px 6px;
+}
+.macro-table td { text-align: right; padding: 6px; border-top: 1px solid var(--line); }
+.macro-table th:first-child, .macro-table td:first-child { text-align: left; font-weight: 700; text-transform: capitalize; }
+.macro-table tr.avg td { font-weight: 800; border-top: 2px solid var(--ink); }
+.nutri-details summary {
+  list-style: none; cursor: pointer; font-size: 13px; font-weight: 700;
+  color: var(--accent); padding: 10px 0 2px;
+}
+.nutri-details summary::-webkit-details-marker { display: none; }
+.nutri-table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 6px; }
+.nutri-table th {
+  text-align: right; color: var(--muted); font-weight: 700; padding: 3px 4px;
+  font-size: 10px; text-transform: uppercase; letter-spacing: .03em;
+}
+.nutri-table td { text-align: right; padding: 3.5px 4px; border-top: 1px solid var(--line); }
+.nutri-table th:first-child, .nutri-table td:first-child { text-align: left; }
+
 /* ---------- Toast ---------- */
 .toast {
   position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 100px);

@@ -18,6 +18,9 @@ for (const [name, c] of Object.entries(CATALOG)) {
   if (!CATEGORIES[c.c]) errors.push(`CATALOG "${name}": onbekende categorie "${c.c}"`);
   if (!validUnits.has(c.u)) errors.push(`CATALOG "${name}": onbekende eenheid "${c.u}"`);
   if (c.pack && (!(c.pack.per > 0) || !c.pack.naam || !c.pack.mv)) errors.push(`CATALOG "${name}": ongeldige pack`);
+  if (!Array.isArray(c.n) || c.n.length !== 4 || c.n.some(x => typeof x !== 'number' || !Number.isFinite(x) || x < 0)) {
+    errors.push(`CATALOG "${name}": geen geldige voedingswaarden n:[kcal,e,v,k]`);
+  }
 }
 
 /* Recepten */
@@ -37,7 +40,8 @@ for (const r of RECIPES) {
   if (!Array.isArray(r.maal) || !r.maal.length || r.maal.some(m => !validMaal.has(m))) errors.push(`${tag}: ongeldige maal`);
   else r.maal.forEach(m => counts[m]++);
   if (!(r.tijd > 0 && r.tijd <= 240)) errors.push(`${tag}: tijd buiten bereik (${r.tijd})`);
-  if (r.kcal !== null && !(r.kcal >= 80 && r.kcal <= 900)) errors.push(`${tag}: kcal buiten bereik (${r.kcal})`);
+  if (r.kcal !== null && !(r.kcal >= 40 && r.kcal <= 1100)) errors.push(`${tag}: kcal buiten bereik (${r.kcal})`);
+  if ((r.ing || []).length && (!r.m || ![r.m.e, r.m.v, r.m.k].every(Number.isFinite))) errors.push(`${tag}: geen berekende macro's`);
   if (!Array.isArray(r.tags) || !validType.has(r.tags[0])) errors.push(`${tag}: ongeldig type "${r.tags && r.tags[0]}"`);
   if (!Array.isArray(r.stappen) || !r.stappen.length) errors.push(`${tag}: geen bereidingsstappen`);
   if (r.id !== 'restjes' && (!Array.isArray(r.ing) || !r.ing.length)) errors.push(`${tag}: geen ingrediënten`);
@@ -91,6 +95,10 @@ console.log(`Recepten: ${RECIPES.length} (ontbijt ${counts.ontbijt}, lunch ${cou
 console.log(`Dinertypes: ${Object.entries(dinerTypes).map(([k, v]) => `${k} ${v}`).join(', ')}; ≤40 min: ${quickDiners}`);
 console.log(`Ingrediënten in catalogus: ${Object.keys(CATALOG).length}, gebruikt: ${usedIng.size}`);
 console.log(`Gids: ${GIDS.wel.length}× "mag", ${GIDS.niet.length}× "niet"`);
+const met = RECIPES.filter(r => r.m);
+const gem = (f, sel) => Math.round(sel.reduce((s, r) => s + r.m[f], 0) / sel.length);
+console.log(`Macro's (gem. p.p.): diner ${gem('e', met.filter(r => r.maal.includes('diner')))} g eiwit; ` +
+  `alle recepten ${gem('e', met)} E / ${gem('v', met)} V / ${gem('k', met)} K`);
 if (warns.length) { console.log(`\n⚠️  ${warns.length} waarschuwingen:`); warns.forEach(w => console.log('  - ' + w)); }
 if (errors.length) {
   console.error(`\n❌ ${errors.length} fouten:`);

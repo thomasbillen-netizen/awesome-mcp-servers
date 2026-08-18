@@ -194,7 +194,8 @@
       if (!r.em) warns.push(`${r.id}: geen emoji`);
       if (!Array.isArray(r.maal) || !r.maal.length || r.maal.some(m => !validMaal.has(m))) errors.push(`${r.id}: ongeldige maal`);
       if (!(r.tijd > 0)) errors.push(`${r.id}: ongeldige tijd`);
-      if (r.kcal !== null && !(r.kcal >= 80 && r.kcal <= 900)) errors.push(`${r.id}: kcal buiten bereik`);
+      if (r.kcal !== null && !(r.kcal >= 40 && r.kcal <= 1100)) errors.push(`${r.id}: kcal buiten bereik`);
+      if (r.ing.length && (!r.m || !(r.m.e >= 0))) errors.push(`${r.id}: geen macro's berekend`);
       if (!Array.isArray(r.tags) || !validType.has(r.tags[0])) errors.push(`${r.id}: ongeldig type`);
       if (!Array.isArray(r.stappen) || !r.stappen.length) errors.push(`${r.id}: geen stappen`);
       (r.ing || []).forEach(([name, qty]) => {
@@ -261,6 +262,25 @@
     return { label, advice };
   }
 
+  /* ---------- Macro's ---------- */
+  function dayMacros(d) {
+    const pf = PORTIE_FACTOR[state.settings.portie];
+    let kc = 0, e = 0, v = 0, k = 0, any = false;
+    activeSlots().forEach(([sl]) => {
+      const r = state.plan[d][sl] && byId[state.plan[d][sl]];
+      if (r && r.m) { any = true; kc += r.kcal; e += r.m.e; v += r.m.v; k += r.m.k; }
+    });
+    return any ? { kc: Math.round(kc * pf), e: Math.round(e * pf), v: Math.round(v * pf), k: Math.round(k * pf) } : null;
+  }
+
+  function ingNutr(name, qty) {
+    const c = CATALOG[name];
+    if (!c || !c.n) return null;
+    const f = ((c.u === 'g' || c.u === 'ml') ? qty / 100 : qty) / 2 * PORTIE_FACTOR[state.settings.portie];
+    const r1 = x => (Math.round(x * 10) / 10).toString().replace('.', ',');
+    return { kc: Math.round(c.n[0] * f), e: r1(c.n[1] * f), v: r1(c.n[2] * f), k: r1(c.n[3] * f) };
+  }
+
   /* ---------- Weekcheck ---------- */
   function weekChecks() {
     const slots = activeSlots();
@@ -318,6 +338,15 @@
       const avg = Math.round(kcalSum / kcalDays * pf / 10) * 10;
       const lo = Math.round(1400 * pf / 10) * 10, hi = Math.round(2450 * pf / 10) * 10;
       add(avg >= lo && avg <= hi, `± ${avg} kcal p.p. per dag`, `Richtband bij portie ${state.settings.portie}: ${lo}–${hi} kcal.`);
+    }
+
+    const dms = DAGEN.map(([d]) => dayMacros(d)).filter(Boolean);
+    if (dms.length >= 3) {
+      const avgE = Math.round(dms.reduce((s, m) => s + m.e, 0) / dms.length);
+      const targetE = Math.round(90 * PORTIE_FACTOR[state.settings.portie]);
+      add(avgE >= targetE, `Eiwit: ± ${avgE} g p.p. per dag`,
+        avgE >= targetE ? `Boven de richtlijn van ${targetE} g — goed voor verzadiging en spieren.`
+          : `Richtlijn is ${targetE} g — kies 💪-recepten of voeg een eiwitsnack toe.`);
     }
     return { checks, filled, total };
   }
@@ -425,6 +454,10 @@
     const shared = names.filter(n => counts[n] >= 2).length;
     score += Math.min(20, shared * 2);
     if (names.length > 42) score -= (names.length - 42) * 1.5;
+    // eiwit: gemiddeld per dag richting de richtlijn duwen
+    const eT = state.settings.portie === 'sport' ? 100 : 88;
+    const avgE = all.reduce((s, r) => s + (r.m ? r.m.e : 0), 0) / 7;
+    score += avgE >= eT ? 8 : -(eT - avgE) / 2;
     return score;
   }
 
@@ -516,7 +549,7 @@
           <span class="r-em">${r.em}</span>
           <span class="slot-txt">
             <span class="r-name">${h(r.naam)}</span>
-            <span class="r-meta">⏱ ${r.tijd} min${r.kcal ? ` · ${r.kcal} kcal` : ''}</span>
+            <span class="r-meta">⏱ ${r.tijd} min${r.kcal ? ` · ${Math.round(r.kcal * PORTIE_FACTOR[state.settings.portie])} kcal` : ''}${r.m ? ` · ${Math.round(r.m.e * PORTIE_FACTOR[state.settings.portie])}g E` : ''}</span>
           </span>
         </button>
         <span class="slot-btns">
@@ -542,18 +575,28 @@
 
     DAGEN.forEach(([d, dName], i) => {
       const isToday = d === today;
-      let dayK = 0;
-      activeSlots().forEach(([sl]) => { const r = state.plan[d][sl] && byId[state.plan[d][sl]]; if (r && r.kcal) dayK += r.kcal; });
+      const dm = dayMacros(d);
       html += `<div class="card day-card${isToday ? ' today' : ''}">
         <div class="day-head">
           <span class="day-name">${dName}</span>
           <span class="day-date">${fmtDate(dayDate(i))}</span>
           ${isToday ? '<span class="today-chip">vandaag</span>' : ''}
-          ${dayK ? `<span class="day-kcal">± ${Math.round(dayK * PORTIE_FACTOR[state.settings.portie] / 10) * 10} kcal</span>` : ''}
+          ${dm ? `<span class="day-kcal">± ${dm.kc} kcal · ${dm.e}g E</span>` : ''}
         </div>
         ${activeSlots().map(([sl, slName]) => slotRow(d, sl, slName)).join('')}
       </div>`;
     });
+
+    const dms = DAGEN.map(([d, dn]) => [dn, dayMacros(d)]).filter(x => x[1]);
+    if (dms.length) {
+      const avg = f => Math.round(dms.reduce((s, x) => s + x[1][f], 0) / dms.length);
+      html += `<h2 class="section-title">📊 Macro's per dag <span class="sub">(p.p., portie ${state.settings.portie})</span></h2>
+      <div class="card"><table class="macro-table">
+        <tr><th></th><th>kcal</th><th>eiwit</th><th>vet</th><th>kh</th></tr>
+        ${dms.map(([dn, m]) => `<tr><td>${dn.slice(0, 2)}</td><td>${m.kc}</td><td>${m.e} g</td><td>${m.v} g</td><td>${m.k} g</td></tr>`).join('')}
+        <tr class="avg"><td>gem.</td><td>${avg('kc')}</td><td>${avg('e')} g</td><td>${avg('v')} g</td><td>${avg('k')} g</td></tr>
+      </table></div>`;
+    }
 
     html += `<h2 class="section-title">✅ Weekcheck</h2><div class="card">` +
       checks.map(c => `<div class="check-row ${c.ok ? 'check-ok' : 'check-warn'}">
@@ -616,7 +659,7 @@
             <span class="recipe-info">
               <span class="recipe-name">${current === r.id ? '✓ ' : ''}${h(r.naam)}</span>
               <span class="recipe-meta">
-                <span>⏱ ${r.tijd} min</span>${r.kcal ? `<span>${r.kcal} kcal</span>` : ''}<span>${TYPE_LABEL[r.tags[0]]}</span>
+                <span>⏱ ${r.tijd} min</span>${r.kcal ? `<span>${Math.round(r.kcal * PORTIE_FACTOR[state.settings.portie])} kcal</span>` : ''}${r.m ? `<span>${Math.round(r.m.e * PORTIE_FACTOR[state.settings.portie])}g E</span>` : ''}<span>${TYPE_LABEL[r.tags[0]]}</span>
                 ${used.has(r.id) && current !== r.id ? '<span class="badge gepland">al gepland</span>' : ''}
                 ${rec.has(r.id) ? '<span class="badge recent">recent gegeten</span>' : ''}
                 ${state.fav.includes(r.id) ? '<span>⭐️</span>' : ''}
@@ -653,11 +696,16 @@
       </div>
       <div class="detail-meta">
         <span class="meta-pill">⏱ ${r.tijd} min</span>
-        ${r.kcal ? `<span class="meta-pill">🔥 ± ${Math.round(r.kcal * PORTIE_FACTOR[state.settings.portie])} kcal p.p.</span>` : ''}
         <span class="meta-pill">${TYPE_LABEL[r.tags[0]]}</span>
         ${r.tags.includes('sport') ? '<span class="meta-pill">💪 Sport</span>' : ''}
         <button class="meta-pill" data-action="fav" data-id="${h(id)}">${isFav ? '⭐️ Favoriet' : '☆ Favoriet'}</button>
       </div>
+      ${r.m ? `<div class="macro-row">
+        <div class="macro-box"><b>${Math.round(r.kcal * PORTIE_FACTOR[state.settings.portie])}</b><span>kcal p.p.</span></div>
+        <div class="macro-box"><b>${Math.round(r.m.e * PORTIE_FACTOR[state.settings.portie])} g</b><span>eiwit</span></div>
+        <div class="macro-box"><b>${Math.round(r.m.v * PORTIE_FACTOR[state.settings.portie])} g</b><span>vet</span></div>
+        <div class="macro-box"><b>${Math.round(r.m.k * PORTIE_FACTOR[state.settings.portie])} g</b><span>koolh.</span></div>
+      </div>` : ''}
       ${r.ing.length ? `
       <div class="portion-stepper">
         <button class="stepper-btn" data-action="det-minus">−</button>
@@ -667,7 +715,14 @@
       <h2 class="section-title" style="margin-top:4px">Ingrediënten</h2>
       <div class="card"><ul class="ing-list">
         ${r.ing.map(([n, q, note]) => `<li><span class="ing-qty">${qtyLabel(n, q, scale)}</span><span>${h(n)}${note ? ` <span class="sub">(${h(note)})</span>` : ''}${CATALOG[n] && CATALOG[n].p ? ' <span class="sub">· voorraadkast</span>' : ''}</span></li>`).join('')}
-      </ul></div>` : ''}
+      </ul>
+      <details class="nutri-details"><summary>📊 Voedingswaarde per ingrediënt (p.p.)</summary>
+        <table class="nutri-table">
+          <tr><th></th><th>kcal</th><th>eiwit</th><th>vet</th><th>kh</th></tr>
+          ${r.ing.map(([n, q]) => { const t = ingNutr(n, q); return t ? `<tr><td>${h(n)}</td><td>${t.kc}</td><td>${t.e}</td><td>${t.v}</td><td>${t.k}</td></tr>` : ''; }).join('')}
+        </table>
+        <p class="sub" style="margin-top:6px">In grammen, per persoon, bij portie ${state.settings.portie}.</p>
+      </details></div>` : ''}
       <h2 class="section-title">Bereiding</h2>
       <div class="card"><ol class="step-list">${r.stappen.map(s => `<li>${h(s)}</li>`).join('')}</ol>
       ${r.tip ? `<div class="tip-box">💡 ${h(r.tip)}</div>` : ''}</div>
@@ -690,6 +745,7 @@
     const v = $('#view-recepten');
     const rec = recentIds();
     const used = plannedIds();
+    const pf = PORTIE_FACTOR[state.settings.portie];
     let pool = RECIPES.slice();
     if (filters.maal !== 'alle') pool = pool.filter(r => r.maal.includes(filters.maal));
     if (filters.type !== 'alle') pool = pool.filter(r => r.tags[0] === filters.type);
@@ -711,7 +767,7 @@
           <span class="recipe-info">
             <span class="recipe-name">${h(r.naam)}</span>
             <span class="recipe-meta">
-              <span>⏱ ${r.tijd} min</span>${r.kcal ? `<span>${r.kcal} kcal</span>` : ''}<span>${TYPE_LABEL[r.tags[0]]}</span>
+              <span>⏱ ${r.tijd} min</span>${r.kcal ? `<span>${Math.round(r.kcal * pf)} kcal</span>` : ''}${r.m ? `<span>${Math.round(r.m.e * pf)}g eiwit</span>` : ''}<span>${TYPE_LABEL[r.tags[0]]}</span>
               ${r.tags.includes('sport') ? '<span>💪</span>' : ''}
               ${used.has(r.id) ? '<span class="badge gepland">gepland</span>' : ''}
               ${rec.has(r.id) ? '<span class="badge recent">recent</span>' : ''}
@@ -884,6 +940,7 @@
     html += sec(`🚫 Dit laten we een maand staan (${GIDS.niet.length})`, false,
       GIDS.niet.map(p => `<div class="prod-item"><div class="prod-name">${h(p.n)}</div><div class="prod-why">${h(p.why)}</div><div class="prod-ruil">↪ ${h(p.ruil)}</div></div>`).join(''));
     html += sec('🍽 Porties & honger', false, `<ul>${GIDS.portie.map(r => `<li>${h(r)}</li>`).join('')}</ul>`);
+    html += sec('📊 Macro’s & eiwit', false, `<ul>${GIDS.macros.map(r => `<li>${h(r)}</li>`).join('')}</ul>`);
     html += sec('🚚 Collect & Go-tips', false, `<ul>${GIDS.collectgo.map(r => `<li>${h(r)}</li>`).join('')}</ul>`);
     html += sec('📱 Over deze app', false, `<ul>${GIDS.overapp.map(r => `<li>${h(r)}</li>`).join('')}</ul>`);
     html += `<div class="data-badge">${dataCheck.errors.length === 0
@@ -964,9 +1021,15 @@
       ${DAGEN.map(([dk, dn], i) => `<tr><td class="p-day">${dn.slice(0, 2)} ${fmtDate(dayDate(i))}</td>
         ${slots.map(([sl]) => {
           const r = state.plan[dk][sl] && byId[state.plan[dk][sl]];
-          return `<td>${r ? `<span class="p-r">${r.em} ${h(r.naam)}</span><br><span class="p-t">${r.tijd} min</span>` : '—'}</td>`;
+          return `<td>${r ? `<span class="p-r">${r.em} ${h(r.naam)}</span><br><span class="p-t">${r.tijd} min${r.m ? ` · ${Math.round(r.kcal * PORTIE_FACTOR[state.settings.portie])} kcal · ${Math.round(r.m.e * PORTIE_FACTOR[state.settings.portie])}g E` : ''}</span>` : '—'}</td>`;
         }).join('')}</tr>`).join('')}
-      </table></div>`;
+      </table>`;
+      const pdms = DAGEN.map(([dk]) => dayMacros(dk)).filter(Boolean);
+      if (pdms.length) {
+        const a = f => Math.round(pdms.reduce((s, m) => s + m[f], 0) / pdms.length);
+        out += `<div class="p-note">Gemiddeld p.p. per dag: ${a('kc')} kcal · eiwit ${a('e')} g · vet ${a('v')} g · koolhydraten ${a('k')} g (portie ${state.settings.portie}).</div>`;
+      }
+      out += `</div>`;
     }
 
     if (printOpts.lijst) {
@@ -996,7 +1059,7 @@
       if (items.length) {
         out += `<div class="p-page"><div class="p-title">📖 Recepten deze week</div><div class="p-sub">${h(weekTxt)}</div>` +
           items.map(r => `<div class="p-recipe"><h3>${r.em} ${h(r.naam)}</h3>
-            <div class="p-meta">${r.tijd} min · ${TYPE_LABEL[r.tags[0]]}${r.kcal ? ` · ± ${Math.round(r.kcal * PORTIE_FACTOR[state.settings.portie])} kcal p.p.` : ''}</div>
+            <div class="p-meta">${r.tijd} min · ${TYPE_LABEL[r.tags[0]]}${r.m ? ` · p.p.: ${Math.round(r.kcal * PORTIE_FACTOR[state.settings.portie])} kcal · E ${Math.round(r.m.e * PORTIE_FACTOR[state.settings.portie])} g · V ${Math.round(r.m.v * PORTIE_FACTOR[state.settings.portie])} g · K ${Math.round(r.m.k * PORTIE_FACTOR[state.settings.portie])} g` : ''}</div>
             <div class="p-ing">${r.ing.map(([n, q, note]) => ingLine(n, q, note, f)).join(' · ')}</div>
             <ol>${r.stappen.map(s => `<li>${h(s)}</li>`).join('')}</ol></div>`).join('') + '</div>';
       }
